@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaderno 6.6</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono&display=swap">
+<style>
+body{margin:20px;max-width:1150px;font:16px/1.65 'Fira Mono',monospace}a{color:inherit}h1{margin-bottom:5px}h2{font-size:20px;font-weight:normal;margin:0 0 12px}.instructions{font-style:italic;margin:0 0 20px}.main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(265px,.85fr);gap:30px;align-items:start}.item{border-bottom:1px solid #e1e1e1;padding:12px 0}.sentence{font-size:19px;line-height:2}.num{font-size:14px;color:#666;margin-right:8px}select{font:17px 'Fira Mono',monospace;border:1px solid #bbb;border-radius:4px;padding:8px 7px;background:white;max-width:100%;width:min(100%,410px);vertical-align:middle}select.correct{background:lightgreen}select.incorrect,select.duplicate{background:lightcoral}.translated{font:15px/1.5 'Fira Mono',monospace;width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:4px;resize:vertical;min-height:56px;margin-top:8px}.minor{font-size:13px;color:#555}.choices{border:1px solid #ddd;border-radius:4px;padding:13px 17px}.choices h3{font-weight:normal;font-size:15px;color:#555;margin:0 0 10px}.choice{font-size:18px;margin:6px 0}.choice.used{text-decoration:line-through;opacity:.42}.result{font-weight:bold;margin:20px 0 10px}button{font:14px 'Fira Mono',monospace;padding:7px 12px;border:1px solid #bbb;background:#f7f7f7;border-radius:4px;cursor:pointer;margin-top:10px}button:hover{background:#eee}.model{display:none;margin:8px 0;padding:10px;border-left:3px solid #bbb;background:#f7f7f7}.model.visible{display:block}.footer{margin-top:24px;color:#555;font-size:14px}@media(max-width:850px){.main{grid-template-columns:1fr}.choices{order:-1}.sentence{font-size:17px}}
+</style></head><body>
+<p><a href="https://antibarbarus.github.io/athenaze/quaderno.html">&lt; назад</a></p>
+<h1>Quaderno 6.6</h1><h2>Соедините части предложений и переведите их</h2>
+<p class="instructions">Выберите для каждого начала подходящее продолжение из правой колонки. Каждый вариант можно использовать только один раз. Затем переведите получившиеся предложения на русский язык.</p>
+<div class="main"><section id="exercise"></section><aside class="choices" id="references"><h3>Окончания предложений (как в учебнике)</h3></aside></div>
+<p id="result" class="result" role="status" aria-live="polite"></p><button id="clear" type="button">Очистить ответы</button>
+<p class="footer">Зелёный — верное соответствие; красный — неверное или повторно выбранное. Русский перевод оценивается самостоятельно по образцу.</p><p class="footer">Справка: <a href="https://antibarbarus.github.io/athenaze/grammar-volume-1.html">грамматика Athenaze</a>.</p>
+<script>
+'use strict';
+const starts=['Ἡ ναῦς προσπλεῖ','Ὁ Θησεὺς ἡγεῖται','Οἱ δοῦλοι ἀνοίγουσι','Ὁ ἀνὴρ ἐσθίει','Ἡ κόρη ἐρᾷ','Ἡ ναῦς ἀφικνεῖται','Σκότος δέ ἐστιν·','Ὁ παῖς κλάζει·'];
+const choices=['τοῦ μειρακίου.','εἰς τὴν νῆσον.','τοῖς ἑταίροις.','νὺξ γὰρ γίγνεται.','μάλα γὰρ φοβεῖται.','τῇ νήσῳ.','τὰς πύλας.','τὸν σῖτον.'];
+const keys=[5,2,6,7,0,1,3,4];
+const translations=['Корабль приближается к острову.','Тесей ведёт товарищей (идёт во главе товарищей).','Рабы открывают ворота.','Мужчина ест хлеб (зерно).','Девушка любит юношу.','Корабль прибывает на остров.','Темно: ведь наступает ночь.','Мальчик кричит: ведь он очень боится.'];
+const root=document.getElementById('exercise'),right=document.getElementById('references'),sels=[],rightEls=[];
+starts.forEach((start,i)=>{
+ const box=document.createElement('section');box.className='item';
+ const sentence=document.createElement('div');sentence.className='sentence';sentence.lang='grc';
+ const num=document.createElement('span');num.className='num';num.textContent=(i+1)+'.';
+ const lead=document.createElement('span');lead.textContent=start+' ';
+ const sel=document.createElement('select');sel.setAttribute('aria-label','Продолжение предложения '+(i+1));
+ sel.appendChild(new Option('— выберите продолжение —',''));
+ choices.forEach((choice,j)=>sel.appendChild(new Option(choice,String(j))));sel.addEventListener('change',check);sels.push(sel);
+ sentence.append(num,lead,sel);box.append(sentence);
+ const hint=document.createElement('div');hint.className='minor';hint.textContent='Перевод на русский:';box.append(hint);
+ const ta=document.createElement('textarea');ta.className='translated';ta.rows=2;ta.setAttribute('aria-label','Русский перевод предложения '+(i+1));box.append(ta);
+ const btn=document.createElement('button');btn.type='button';btn.textContent='Показать образец перевода';
+ const model=document.createElement('div');model.className='model';model.textContent=translations[i];
+ btn.addEventListener('click',()=>{let open=model.classList.toggle('visible');btn.textContent=open?'Скрыть образец':'Показать образец перевода'});
+ box.append(btn,model);root.append(box);
+});
+choices.forEach((s,i)=>{const p=document.createElement('div');p.className='choice';p.lang='grc';p.textContent=s;right.append(p);rightEls.push(p)});
+function check(){const used=new Map();sels.forEach((s,i)=>{if(s.value!==''){const key=Number(s.value);if(!used.has(key))used.set(key,[]);used.get(key).push(i)}});let good=0,filled=0;
+ sels.forEach((s,i)=>{s.classList.remove('correct','incorrect','duplicate');if(s.value==='')return;filled++;let key=Number(s.value);if(used.get(key).length>1)s.classList.add('duplicate');else if(keys[i]===key){good++;s.classList.add('correct')}else s.classList.add('incorrect')});
+ rightEls.forEach((el,i)=>el.classList.toggle('used',used.has(i)));
+ document.getElementById('result').textContent=good===8?'Все 8 соответствий правильны!':`Правильно: ${good} из 8. Заполнено: ${filled} из 8.`;
+}
+document.getElementById('clear').addEventListener('click',()=>{sels.forEach(s=>s.value='');document.querySelectorAll('textarea').forEach(t=>t.value='');document.querySelectorAll('.model').forEach(m=>m.classList.remove('visible'));document.querySelectorAll('.item button').forEach(b=>b.textContent='Показать образец перевода');check()});check();
+</script></body></html>
