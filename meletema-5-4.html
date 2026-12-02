@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Μελέτημα 5.4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;600&display=swap">
+<style>
+body{font-family:'Fira Mono',monospace;font-size:16px;line-height:1.6;margin:20px;max-width:1070px}a{color:inherit}h1{font-size:27px;margin:12px 0 0}h2{font-size:19px;font-weight:400;margin:4px 0 16px}.help{font-size:14px;color:#444;margin:10px 0 22px}.item{padding:16px 0 19px;border-top:1px solid #ddd}.question{font-size:19px;margin:0 0 12px}.question-num{color:#555}.answer{display:block;width:100%;max-width:950px;box-sizing:border-box;font:18px/1.6 'Fira Mono',monospace;padding:9px 11px;border:1px solid #bbb;border-radius:4px;resize:vertical;min-height:84px}button{font:14px 'Fira Mono',monospace;padding:8px 11px;border:1px solid #bbb;border-radius:4px;background:#f7f7f7;cursor:pointer;margin-top:12px}button:hover{background:#eee}.model{display:none;margin-top:12px;border-left:3px solid #bbb;background:#f7f7f7;padding:12px 16px}.model.visible{display:block}.model .greek{font-size:18px;margin:0 0 8px}.model .translation{font-size:15px;margin:0 0 8px}.model .note{font-size:13px;color:#555;margin:0}.footer{margin-top:30px;font-size:14px}
+</style>
+</head>
+<body>
+<p><a href="meletemata.html">&lt; назад</a></p>
+<h1>Μελέτημα 5.4</h1>
+<h2>Ответьте на вопросы по тексту главы V</h2>
+<p class="help">Ответьте по-древнегречески полным предложением. Для самопроверки можно раскрыть образец ответа и русский перевод. Возможны разные правильные формулировки.</p>
+<main id="questions"></main>
+<button type="button" id="clear">Очистить ответы</button>
+<p class="footer">Справка: <a href="https://antibarbarus.github.io/athenaze/grammar-volume-1.html">Грамматика древнегреческого языка</a></p>
+<script>
+'use strict';
+const questions = [
+ {question:'Ποῦ ἐστι τὰ τοῦ Φιλίππου πρόβατα;', answer:'Τὰ τοῦ Φιλίππου πρόβατα ἐν τῷ αὐλίῳ ἐστίν.', translation:'Овцы Филиппа находятся в загоне.', note:'В тексте (стр. 91, строки 12–14) прямо сказано, что Филипп держит своих овец в загоне. Овцы, которых видят девочки в поле, принадлежат Федру (стр. 92, строки 34–39).'},
+ {question:'Τί ποιεῖ ἡ Μέλιττα ὅτε τὰς φίλας ὁρᾷ;', answer:'Ἡ Μέλιττα λέγει ταῖς φίλαις· «Χαίρετε, ὦ φίλαι· τί ποιεῖτε;»', translation:'Мелитта приветствует подруг и спрашивает: «Что вы делаете?»', note:'Мелитта говорит: «Χαίρετε, ὦ φίλαι· τί ποιεῖτε;» (стр. 90, строки 4–5).'},
+ {question:'Διὰ τί βοῶσι πρὸς τὴν Μέλιτταν αἱ φίλαι;', answer:'Αἱ φίλαι βοῶσι πρὸς τὴν Μέλιτταν, ἐπεὶ τὰ πρόβατα ἐν τῷ ἀγρῷ ὁρῶσι καὶ βούλονται αὐτὴν τὰ πρόβατα ὁρᾶν.', translation:'Подруги кричат Мелитте, потому что видят овец в поле и хотят, чтобы она тоже их увидела.', note:'Девочки зовут Мелитту посмотреть на овец в поле (стр. 90, строки 5–11).'},
+ {question:'Πόθεν ἐκβαίνει τὰ πρόβατα;', answer:'Τὰ πρόβατα ἐκ τοῦ αὐλίου ἐκβαίνει.', translation:'Овцы выходят из загона.', note:'Сохраняется единственное число глагола ἐκβαίνει при подлежащем среднего рода множественного числа τὰ πρόβατα (стр. 91, строки 21–24).'},
+ {question:'Τί κελεύει τὸν δοῦλον ποιεῖν ὁ νεανίας;', answer:'Ὁ νεανίας κελεύει τὸν δοῦλον σπεύδειν καὶ τὰ πρόβατα αὖθις εἰς τὸ αὔλιον ἐλαύνειν.', translation:'Юноша велит рабу поторопиться и снова загнать овец в загон.', note:'Федр приказывает: «Σπεῦδε, σπεῦδε, καὶ ἔλαυνε αὐτὰ αὖθις εἰς τὸ αὔλιον» (стр. 91, строки 20–24).'}
+];
+const root=document.getElementById('questions');
+questions.forEach((q,i)=>{
+ const s=document.createElement('section');s.className='item';
+ const title=document.createElement('p');title.className='question';title.textContent=(i+1)+'. '+q.question;s.appendChild(title);
+ const t=document.createElement('textarea');t.className='answer';t.rows=3;t.spellcheck=false;t.id='answer'+i;t.setAttribute('aria-label','Ответ на вопрос '+(i+1));s.appendChild(t);
+ const b=document.createElement('button');b.type='button';b.textContent='Показать образец ответа';s.appendChild(b);
+ const panel=document.createElement('div');panel.className='model';
+ const g=document.createElement('p');g.className='greek';g.lang='grc';g.textContent=q.answer;
+ const tr=document.createElement('p');tr.className='translation';tr.textContent=q.translation;
+ const note=document.createElement('p');note.className='note';note.textContent=q.note;
+ panel.append(g,tr,note);s.appendChild(panel);
+ b.addEventListener('click',()=>{let open=panel.classList.toggle('visible');b.textContent=open?'Скрыть образец':'Показать образец ответа';});
+ root.appendChild(s);
+});
+document.getElementById('clear').addEventListener('click',()=>{document.querySelectorAll('.answer').forEach(t=>t.value='');});
+</script></body></html>
