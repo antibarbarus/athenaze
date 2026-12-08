@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaderno 7.1 — Антонимы</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&display=swap">
+<style>
+body{font:16px/1.6 'Fira Mono',monospace;margin:20px;max-width:1120px;color:#242424}a{color:inherit}h1{margin-bottom:3px}h2{font-size:19px;font-weight:400;margin:0 0 16px}.instructions{margin-bottom:20px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(200px,1fr);gap:30px;align-items:start}.entries{display:grid;gap:12px}.entry{display:grid;grid-template-columns:30px minmax(125px,200px) minmax(170px,1fr);gap:12px;align-items:center;font-size:19px}.entry select{min-width:0;width:100%;font:17px 'Fira Mono',monospace;padding:7px 8px;border:1px solid #bbb;border-radius:4px;background:white;color:#222}.entry select.correct{background:lightgreen}.entry select.incorrect{background:lightcoral}.word-list{border-left:1px solid #ddd;padding-left:23px}.word-list h3{font-size:16px;font-weight:500;margin:0 0 10px}.word-list ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:18px}.word-list li.used{color:#888;text-decoration:line-through}.counter{margin-top:24px;font-weight:500}button{font:15px 'Fira Mono',monospace;padding:8px 13px;border:1px solid #bbb;border-radius:4px;background:#f8f8f8;cursor:pointer}button:hover{background:#eee}.footer{margin-top:30px;font-size:14px} @media(max-width:700px){.layout{grid-template-columns:1fr}.word-list{border-left:0;border-top:1px solid #ddd;padding:12px 0 0}.entry{grid-template-columns:23px minmax(115px,1fr) minmax(150px,1.3fr);gap:5px;font-size:17px}.entry select{font-size:15px}}
+</style>
+</head>
+<body>
+<p><a href="https://antibarbarus.github.io/athenaze/quaderno.html">&lt; назад</a></p>
+<h1>Quaderno 7.1</h1>
+<h2>Подберите антонимы</h2>
+<p class="instructions">К каждому слову из левой колонки подберите слово с противоположным значением из правой. Каждый вариант можно использовать только один раз.</p>
+<div class="layout"><div class="entries" id="entries"></div><aside class="word-list"><h3>Слова для выбора</h3><ul id="wordlist"></ul></aside></div>
+<p id="result" class="counter" aria-live="polite"></p>
+<button type="button" id="clear">Очистить ответы</button>
+<p class="footer">Справка: <a href="https://antibarbarus.github.io/athenaze/grammar-volume-1.html">Грамматика древнегреческого языка</a></p>
+<script>
+'use strict';
+const left=['εὐδία','ἄφρων','ἀνοίγω','φῶς','ἐχθρός','πᾶς','νύξ','δεξιά','παρέχω','πολύμητις'];
+const right=['ἀριστερά','δέχομαι','φίλος','χειμών','σώφρων','ἡμέρα','κλείω','ἀνόητος','οὐδείς','σκότος'];
+const keys=['χειμών','σώφρων','κλείω','σκότος','φίλος','οὐδείς','ἡμέρα','ἀριστερά','δέχομαι','ἀνόητος'];
+const entries=document.getElementById('entries'),list=document.getElementById('wordlist');
+left.forEach((word,i)=>{const div=document.createElement('div');div.className='entry';const n=document.createElement('span');n.textContent=(i+1)+'.';const label=document.createElement('label');label.textContent=word;label.htmlFor='pair'+i;label.lang='grc';const select=document.createElement('select');select.id='pair'+i;select.setAttribute('aria-label','Антоним слова '+word);select.add(new Option('— выберите —',''));right.forEach(w=>select.add(new Option(w,w)));select.addEventListener('change',update);div.append(n,label,select);entries.append(div)});
+right.forEach((word,i)=>{const li=document.createElement('li');li.textContent=word;li.id='word'+i;li.lang='grc';list.append(li)});
+function update(){const selects=[...entries.querySelectorAll('select')];const used=new Set(selects.map(s=>s.value).filter(Boolean));let correct=0;selects.forEach((s,i)=>{s.classList.remove('correct','incorrect');if(s.value){s.classList.add(s.value===keys[i]?'correct':'incorrect');if(s.value===keys[i])correct++;}for(const option of s.options){option.disabled=Boolean(option.value&&option.value!==s.value&&used.has(option.value));}});right.forEach((w,i)=>document.getElementById('word'+i).classList.toggle('used',used.has(w)));document.getElementById('result').textContent='Правильно: '+correct+' из '+left.length+'. Выбрано: '+used.size+' из '+left.length+'.';}
+document.getElementById('clear').addEventListener('click',()=>{entries.querySelectorAll('select').forEach(s=>s.value='');update()});update();
+</script>
+</body></html>
